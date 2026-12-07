@@ -1,0 +1,29 @@
+/* Start here banner (marine hero). Text, links and buttons are native HTML/Shiny
+   elements; the art is marine-banner.webp (tuna, prawn, squid on deep blue).
+   marine.svg is a line-art alternative: set src = "marine.svg" in marine_hero(). */
+.marine-hero { position:relative; isolation:isolate; overflow:hidden; border-radius:14px; margin:4px 0 18px;
+  padding: clamp(22px, 2.6vw, 38px); min-height:210px; color:#fff; display:flex; align-items:center;
+  background: radial-gradient(ellipse at 30% 0%, rgba(30,120,190,0.35) 0%, rgba(30,120,190,0) 60%),
+              linear-gradient(180deg, #0e5895 0%, #004f8d 25%, #014a87 50%, #014681 75%, #06417b 100%);
+  box-shadow:0 3px 9px #102e4929; }
+.marine-copy { position:relative; z-index:1; width:48%; }
+.marine-family { font-size:12px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:#b0d7ef; margin-bottom:5px; }
+.marine-hero h1 { font-size:clamp(22px,2.1vw,32px); font-weight:700; line-height:1.16; margin:0 0 12px; color:inherit; }
+.marine-hero p { font-size:clamp(14px,1.15vw,17px); line-height:1.45; color:#e0edf7; margin:0 0 17px; }
+.marine-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.marine-hero .marine-start,.marine-hero .marine-link { display:inline-flex; align-items:center; gap:7px; border-radius:999px; padding:10px 19px; font-size:13px; font-weight:700; text-decoration:none; }
+.marine-hero .marine-start { background:white; color:#114d77; border:1px solid white; }
+.marine-hero .marine-start:hover,.marine-hero .marine-start:focus { background:#e0edf7; color:#114d77; }
+.marine-hero .marine-link { background:transparent; color:white; border:1px solid #a6c9e6; }
+.marine-hero .marine-link:hover,.marine-hero .marine-link:focus { background:#ffffff19; color:white; }
+/* Art: right-bottom, whole picture always visible (max-width/max-height keep its shape,
+   so the box is the picture and the fades fall on its left and top edges) */
+.marine-art { position:absolute; z-index:0; right:0; bottom:0; width:auto; height:auto; max-width:55%; max-height:100%;
+  pointer-events:none;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 14%), linear-gradient(to bottom, transparent 0%, #000 16%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0%, #000 14%), linear-gradient(to bottom, transparent 0%, #000 16%);
+  mask-composite: intersect; }
+@media (max-width:1100px) { .marine-copy { width:60%; } .marine-art { max-width:60%; opacity:.45; } }
+@media (max-width:700px)  { .marine-copy { width:100%; } .marine-hero { padding-bottom:130px; }
+                            .marine-art { max-width:100%; max-height:125px; opacity:.85; } }

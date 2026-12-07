@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" font-family="'Source Sans Pro','Segoe UI',Helvetica,Arial,sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">FLicc workflow</title>
+  <desc id="d">Inputs (length compositions, catch by gear, age-length keys, life history) go into fiticc(), which combines a population model, gears and years, and an observation model. Outputs are stock status with uncertainty, diagnostics, ensembles and FLR objects for MSE.</desc>
+  <defs>
+    <linearGradient id="gIn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d9488"/><stop offset="1" stop-color="#14b8a6"/></linearGradient>
+    <linearGradient id="gCore" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e3a5f"/><stop offset="1" stop-color="#2b5c9e"/></linearGradient>
+    <linearGradient id="gOut" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6d28d9"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1e293b" flood-opacity="0.13"/></filter>
+    <marker id="aIn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0d9488"/></marker>
+    <marker id="aOut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+  </defs>
+
+  <!-- column headers -->
+  <g font-size="13" font-weight="700" letter-spacing="1.5" fill="#475569">
+    <text x="160" y="30" text-anchor="middle">INPUTS</text>
+    <text x="560" y="30" text-anchor="middle">MODEL</text>
+    <text x="960" y="30" text-anchor="middle">OUTPUTS</text>
+  </g>
+
+  <!-- arrows: inputs to model -->
+  <g fill="none" stroke="#0d9488" stroke-width="2" marker-end="url(#aIn)" opacity="0.85">
+    <path d="M300,95 C350,95 340,200 382,220"/>
+    <path d="M300,215 C345,215 345,250 382,255"/>
+    <path d="M300,335 C345,335 345,300 382,295"/>
+    <path d="M300,455 C350,455 340,350 382,330"/>
+  </g>
+  <!-- arrows: model to outputs -->
+  <g fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#aOut)" opacity="0.85">
+    <path d="M738,220 C780,200 770,95 818,95"/>
+    <path d="M738,255 C775,250 775,215 818,215"/>
+    <path d="M738,295 C775,300 775,335 818,335"/>
+    <path d="M738,330 C780,350 770,455 818,455"/>
+  </g>
+
+  <!-- INPUT cards -->
+  <g filter="url(#sh)">
+    <rect x="20" y="50" width="280" height="90" rx="12" fill="#ffffff" stroke="#99f6e4"/>
+    <rect x="20" y="170" width="280" height="90" rx="12" fill="#ffffff" stroke="#99f6e4"/>
+    <rect x="20" y="290" width="280" height="90" rx="12" fill="#ffffff" stroke="#99f6e4" stroke-dasharray="5 4"/>
+    <rect x="20" y="410" width="280" height="90" rx="12" fill="#ffffff" stroke="#99f6e4"/>
+  </g>
+  <g fill="url(#gIn)">
+    <rect x="20" y="50" width="6" height="90" rx="3"/><rect x="20" y="170" width="6" height="90" rx="3"/>
+    <rect x="20" y="290" width="6" height="90" rx="3"/><rect x="20" y="410" width="6" height="90" rx="3"/>
+  </g>
+  <!-- input icons -->
+  <g fill="#ccfbf1" stroke="#0d9488" stroke-width="1.6">
+    <circle cx="62" cy="95" r="22"/><circle cx="62" cy="215" r="22"/><circle cx="62" cy="335" r="22"/><circle cx="62" cy="455" r="22"/>
+  </g>
+  <g fill="#0d9488">
+    <!-- histogram -->
+    <rect x="49" y="100" width="5" height="8"/><rect x="56" y="90" width="5" height="18"/><rect x="63" y="84" width="5" height="24"/><rect x="70" y="94" width="5" height="14"/>
+  </g>
+  <g fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round">
+    <!-- fish / catch -->
+    <path d="M48,215 C55,205 68,205 74,215 C68,225 55,225 48,215 Z"/><path d="M74,215 L80,209 L80,221 Z"/>
+    <!-- ALK grid -->
+    <path d="M50,325 h24 M50,333 h24 M50,341 h24 M58,321 v24 M66,321 v24"/>
+    <!-- growth curve -->
+    <path d="M49,466 C53,450 60,446 76,444"/><path d="M48,468 h28 M48,468 v-24"/>
+  </g>
+  <g font-size="15" fill="#0f172a">
+    <text x="96" y="86" font-weight="700">Length compositions</text>
+    <text x="96" y="107" fill="#475569" font-size="13.5">by gear and year</text>
+    <text x="96" y="125" fill="#475569" font-size="13.5">(and by sex)</text>
+    <text x="96" y="210" font-weight="700">Catch by gear</text>
+    <text x="96" y="231" fill="#475569" font-size="13.5">catch shares link the gears</text>
+    <text x="96" y="328" font-weight="700">Age–length keys</text>
+    <text x="96" y="349" fill="#475569" font-size="13.5">optional: growth from ages</text>
+    <text x="96" y="446" font-weight="700">Life history</text>
+    <text x="96" y="467" fill="#475569" font-size="13.5">L∞, k, t₀, M, maturity,</text>
+    <text x="96" y="485" fill="#475569" font-size="13.5">length–weight; priors</text>
+  </g>
+
+  <!-- MODEL panel -->
+  <rect x="382" y="50" width="356" height="450" rx="16" fill="#f8fafc" stroke="#cbd5e1" filter="url(#sh)"/>
+  <path d="M398,50 h324 a16,16 0 0 1 16,16 v34 h-356 v-34 a16,16 0 0 1 16,-16 z" fill="url(#gCore)"/>
+  <text x="560" y="83" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="700" font-family="'Source Code Pro',Menlo,Consolas,monospace">fiticc()</text>
+
+  <g stroke="#94a3b8" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round">
+    <line x1="560" y1="214" x2="560" y2="240"/><line x1="560" y1="354" x2="560" y2="380"/>
+  </g>
+  <g filter="url(#sh)">
+    <rect x="402" y="118" width="316" height="96" rx="12" fill="#e8f0fb" stroke="#2b5c9e"/>
+    <rect x="402" y="240" width="316" height="114" rx="12" fill="#e8f0fb" stroke="#2b5c9e"/>
+    <rect x="402" y="380" width="316" height="100" rx="12" fill="#e8f0fb" stroke="#2b5c9e"/>
+  </g>
+  <g fill="#1e3a5f"><circle cx="426" cy="142" r="13"/><circle cx="426" cy="264" r="13"/><circle cx="426" cy="404" r="13"/></g>
+  <g fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">
+    <text x="426" y="147">1</text><text x="426" y="269">2</text><text x="426" y="409">3</text>
+  </g>
+  <g font-size="15" fill="#0f172a">
+    <text x="448" y="147" font-weight="700">Population model</text>
+    <text x="420" y="173" fill="#334155" font-size="13.5">growth-type groups (GTG) | single growth</text>
+    <text x="420" y="191" fill="#334155" font-size="13.5">type | gamma L∞; one or two sexes</text>
+    <text x="448" y="269" font-weight="700">Gears and years</text>
+    <text x="420" y="295" fill="#334155" font-size="13.5">selectivity by gear (logistic or dome)</text>
+    <text x="420" y="313" fill="#334155" font-size="13.5">catch shares by year</text>
+    <text x="420" y="331" fill="#334155" font-size="13.5">joint fit across years: random-walk F</text>
+    <text x="448" y="409" font-weight="700">Observation model</text>
+    <text x="420" y="435" fill="#334155" font-size="13.5">multinomial | negative binomial |</text>
+    <text x="420" y="453" fill="#334155" font-size="13.5">Dirichlet-multinomial</text>
+  </g>
+
+  <!-- OUTPUT cards -->
+  <g filter="url(#sh)">
+    <rect x="820" y="50" width="280" height="90" rx="12" fill="#ffffff" stroke="#ddd6fe"/>
+    <rect x="820" y="170" width="280" height="90" rx="12" fill="#ffffff" stroke="#ddd6fe"/>
+    <rect x="820" y="290" width="280" height="90" rx="12" fill="#ffffff" stroke="#ddd6fe"/>
+    <rect x="820" y="410" width="280" height="90" rx="12" fill="#ffffff" stroke="#ddd6fe"/>
+  </g>
+  <g fill="url(#gOut)">
+    <rect x="1094" y="50" width="6" height="90" rx="3"/><rect x="1094" y="170" width="6" height="90" rx="3"/>
+    <rect x="1094" y="290" width="6" height="90" rx="3"/><rect x="1094" y="410" width="6" height="90" rx="3"/>
+  </g>
+  <g fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6">
+    <circle cx="862" cy="95" r="22"/><circle cx="862" cy="215" r="22"/><circle cx="862" cy="335" r="22"/><circle cx="862" cy="455" r="22"/>
+  </g>
+  <g fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- gauge -->
+    <path d="M848,102 a14,14 0 0 1 28,0"/><path d="M862,102 L870,90"/>
+    <!-- check / residuals -->
+    <path d="M849,215 h26" stroke-dasharray="2 3"/><path d="M852,208 v7 M858,215 v6 M864,210 v5 M870,215 v8"/>
+    <!-- ensemble: three curves -->
+    <path d="M848,342 C855,330 862,330 876,326"/><path d="M848,338 C856,334 864,334 876,334" opacity="0.7"/><path d="M848,334 C856,338 864,340 876,342" opacity="0.5"/>
+    <!-- cycle MSE -->
+    <path d="M851,450 a11,11 0 1 1 3,10"/><path d="M850,444 l1,6 l6,-1"/>
+  </g>
+  <g font-size="15" fill="#0f172a">
+    <text x="896" y="86" font-weight="700">Stock status</text>
+    <text x="896" y="107" fill="#475569" font-size="13.5">SPR, F/F<tspan baseline-shift="sub" font-size="10">SPR</tspan>, YPR, B/B<tspan baseline-shift="sub" font-size="10">MSY</tspan></text>
+    <text x="896" y="125" fill="#475569" font-size="13.5">with uncertainty</text>
+    <text x="896" y="206" font-weight="700">Diagnostics</text>
+    <text x="896" y="227" fill="#475569" font-size="13.5">fits, OSA residuals, ALK fits,</text>
+    <text x="896" y="245" fill="#475569" font-size="13.5">predictive checks</text>
+    <text x="896" y="326" font-weight="700">Ensembles</text>
+    <text x="896" y="347" fill="#475569" font-size="13.5" font-family="'Source Code Pro',Menlo,Consolas,monospace">ensemble_flicc()</text>
+    <text x="896" y="446" font-weight="700">FLR objects</text>
+    <text x="896" y="467" fill="#475569" font-size="13.5">FLStock, FLBRP → MSE</text>
+  </g>
+
+  <!-- legend -->
+  <g font-size="12.5" fill="#64748b">
+    <rect x="20" y="526" width="26" height="16" rx="4" fill="#ffffff" stroke="#99f6e4" stroke-dasharray="5 4"/>
+    <text x="54" y="538">optional input</text>
+    <text x="1100" y="538" text-anchor="end">Winker et al. (in prep.), Fig. 1</text>
+  </g>
+</svg>

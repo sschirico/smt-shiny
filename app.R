@@ -14,6 +14,10 @@ token <- '' ## specify for local docker + WPS
 
 ## packages
 source("assets/commons/package_utils.R")
+## FLicc and FLR (FLCore) are loaded first, so that packages loaded after them keep
+## their own versions of functions with the same names (see also hr below)
+library(FLCore) ## remotes::install_github("flr/FLCore")
+library(FLicc) ## remotes::install_github("Henning-Winker/FLicc")
 library(yaml)
 library(jsonlite)
 library(XML)
@@ -53,6 +57,9 @@ library(LBSPR)
 library(rintrojs) ## install.packages("rintrojs")
 library(spict) ## remotes::install_github("DTUAqua/spict/spict")
 library(shinybusy) ## install.packages("shinybusy")
+## FLCore (loaded for FLicc) has its own hr(); the SMT pages (loaded into the
+## global environment) must use Shiny's, whatever order the packages were loaded in
+assign("hr", shiny::hr, envir = globalenv())
 
 ##version/date to show on app
 SMT_VERSION = getAppVersion()
@@ -69,6 +76,7 @@ source("ui/LBM/lbi/commonUI.R")
 source("ui/LBM/lbi/lbiUI.R")
 source("ui/LBM/lbspr/commonUI.R")
 source("ui/LBM/lbspr/lbsprUI.R")
+source("ui/LBM/flicc/fliccUI.R")
 ## Surplus production models
 source("ui/SPM/commonUI.R")
 source("ui/SPM/spict/commonUI.R")
@@ -92,6 +100,7 @@ source("server/common.R")
 source("server/LBM/tropfishr/tropfishrServer.R")
 source("server/LBM/lbi/lbiServer.R")
 source("server/LBM/lbspr/lbsprServer.R")
+source("server/LBM/flicc/fliccServer.R")
 source("server/SPM/spict/spictServer.R")
 source("server/SPM/jabba/jabbaServer.R")
 source("server/SPM/cmsy/cmsyServer.R")
@@ -127,6 +136,8 @@ source("assets/LBM/lbspr/algorithms/plotting.R")
 source("assets/LBM/lbspr/algorithms/tables.R")
 source("assets/LBM/lbspr/algorithms/captions.R")
 source("assets/LBM/lbspr/algorithms/output.R")
+## FLicc: one file per step (each holds the step's page and its server code)
+invisible(lapply(list.files("assets/LBM/flicc/R", pattern = "[.]R$", full.names = TRUE), source))
 ## spict
 source("assets/SPM/spict/algorithms/readin.R")
 source("assets/SPM/spict/algorithms/run_spict.R")
@@ -234,6 +245,8 @@ ui <- tagList(
               ## tabYpr("yprModule"),
               tabLBI("lbiModule"),
               tabLBSPR("lbsprModule"),
+              tabFLiccIntro("fliccModule"),
+              tabFLicc("fliccModule"),
               tabSPMIntro,
               tabSPICTIntro,
               tabSPICT("spictModule"),
@@ -310,6 +323,8 @@ ui <- tagList(
                        ## 'lbi-sample' = {isolate({updateTabItems(session, "smt-tabs", "lbiSampleDataset")})},
                        'lbspr-intro' = {isolate({updateTabItems(session, "smt-tabs", "lbsprIntro")})},
                        'lbspr' = {isolate({updateTabItems(session, "smt-tabs", "lbsprWidget")})},
+                       'flicc-intro' = {isolate({updateTabItems(session, "smt-tabs", "fliccIntro")})},
+                       'flicc' = {isolate({updateTabItems(session, "smt-tabs", "fliccWidget")})},
                        ## 'lbspr-sample' = {isolate({updateTabItems(session, "smt-tabs", "lbsprSampleDataset")})},
                        ## 'fishmethods-intro' = {isolate({updateTabItems(session, "smt-tabs", "FishMethodsIntro")})},
                        ## 'sbpr' = {isolate({updateTabItems(session, "smt-tabs", "SBPRWidget")})},
@@ -462,6 +477,7 @@ ui <- tagList(
     ## callModule(yprModule, "yprModule")
         callModule(lbiModule, "lbiModule")
         callModule(lbsprModule, "lbsprModule")
+        callModule(fliccModule, "fliccModule")
         callModule(spictModule, "spictModule")
         callModule(jabbaModule, "jabbaModule")
         callModule(basicShaeferModule, "basicShaeferModule")

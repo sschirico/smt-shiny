@@ -26,6 +26,12 @@ menuLengthMethods <- menuItem("Length-based methods",
                                                    tabName = "lbsprWidget")
                                        ## menuSubItem("Sample Datasets",
                                        ##             tabName = "lbsprSampleDataset")
+                                       ),
+                              menuItem("FLicc",
+                                       menuSubItem("Information",
+                                                   tabName = "fliccIntro"),
+                                       menuSubItem("Tool",
+                                                   tabName = "fliccWidget")
                                        )
                               )
 menuSPMs <- menuItem("Surplus production models",

@@ -1,0 +1,74 @@
+/* FLicc in the Stock Monitoring Tool. Every rule is limited to .flicc-app so
+   nothing here changes the other SMT tools. The Information page banner is
+   styled by marine.css (classes starting with .marine-). */
+
+/* ---- Tool page layout: step panel on the left, steps on the right ---- */
+.flicc-app .flicc-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px; margin: 0 0 12px; }
+.flicc-app .flicc-title { margin: 0; font-size: 24px; }
+.flicc-app .flicc-top-right { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.flicc-app .flicc-layout { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+.flicc-app .flicc-panel { flex: 1 1 240px; max-width: 270px; background: #fff; border-top: 3px solid #3c8dbc;
+  border-radius: 3px; box-shadow: 0 1px 1px rgba(0,0,0,0.1); padding: 12px 0 16px; }
+.flicc-app .flicc-main { flex: 999 1 600px; min-width: 0; }
+.flicc-app .flicc-step-title { margin: 0 0 10px; font-size: 20px; }
+
+/* Step links */
+.flicc-app .flicc-steps h4, .flicc-app .flicc-run h4 { margin: 0 16px 8px; font-size: 15px; font-weight: 600; }
+.flicc-app .flicc-nav { display: flex; flex-direction: column; }
+.flicc-app .flicc-nav-item { display: flex; align-items: baseline; gap: 8px; padding: 8px 14px 8px 13px;
+  border-left: 3px solid transparent; color: #333; font-size: 14px; text-decoration: none; }
+.flicc-app .flicc-nav-item:hover, .flicc-app .flicc-nav-item:focus { background: #f4f8fb; color: #222; text-decoration: none; }
+.flicc-app .flicc-nav-item.is-current { background: #eef6fb; border-left-color: #3c8dbc; color: #222; font-weight: 600; }
+.flicc-app .flicc-nav-item.is-locked { color: #767676; }
+.flicc-app .flicc-nav-num { flex: 0 0 14px; }
+.flicc-app .flicc-nav-label { flex: 1 1 auto; }
+.flicc-app .flicc-req { color: #c0392b; }
+.flicc-app .flicc-nav-done { color: #2e8b57; font-weight: 700; }
+
+/* Run block */
+.flicc-app .flicc-run { border-top: 1px solid #e3e3e3; margin-top: 14px; padding: 14px 16px 0; }
+.flicc-app .flicc-run h4 { margin: 0 0 6px; }
+.flicc-app .flicc-small { font-size: 12px; color: #666; margin: 0 0 10px; }
+.flicc-app .flicc-help { font-size: 13px; color: #555; margin: 8px 0 4px; }
+.flicc-app .flicc-label { font-size: 12px; font-weight: 600; color: #666; text-transform: uppercase;
+  letter-spacing: 0.03em; margin-top: 6px; }
+.flicc-app .flicc-run-btn { margin-top: 10px; height: 44px; font-weight: 600; }
+.flicc-app .flicc-over-btn { margin-top: 10px; height: 40px; background: #fff; color: #3c8dbc; border: 1px solid #3c8dbc; }
+
+/* Subtabs of each step: same look as the tabs of the other SMT tools */
+.flicc-app .flicc-main .nav-tabs { background: #f7f7f7; border-bottom: 1px solid #ddd; }
+.flicc-app .flicc-main .nav-tabs > li > a { border-radius: 0; border-top: 3px solid transparent; color: #444; margin-right: 0; }
+.flicc-app .flicc-main .nav-tabs > li.active > a,
+.flicc-app .flicc-main .nav-tabs > li.active > a:hover,
+.flicc-app .flicc-main .nav-tabs > li.active > a:focus { border-top-color: #3c8dbc; background: #fff; font-weight: 600; }
+.flicc-app .flicc-main .tab-content { padding-top: 10px; }
+
+/* ---- Shared styles of the FLicc pages (from the stand-alone app) ---- */
+.flicc-app .note { font-size: 13px; color: #555; margin-top: 6px; }
+.flicc-app .warnbox { border: 1px solid #f5a623; background: #fff4e0; color: #5c3b00; padding: 10px 12px; border-radius: 3px; margin: 8px 0; font-size: 14px; }
+.flicc-app .infobox { border: 1px solid #9cc3dc; background: #eef6fb; color: #22404f; padding: 10px 12px; border-radius: 3px; margin: 8px 0; font-size: 14px; }
+.flicc-app .statbox { background: #fff; border-radius: 3px; box-shadow: 0 1px 1px rgba(0,0,0,0.1); padding: 10px 14px; margin-bottom: 10px; }
+.flicc-app .statbox .lab { font-size: 13px; color: #555; }
+.flicc-app .statbox .val { font-size: 26px; font-weight: 700; color: #333; }
+.flicc-app .formatbox { border: 1px dashed #b9c3c9; background: #fafbfc; padding: 10px 12px; font-size: 13px; margin-top: 10px; }
+
+/* Information page */
+.flicc-app .start { max-width: 1280px; margin: 0 auto; }
+.flicc-app .start .box { border-radius: 8px; }
+.flicc-app .start .guide { font-size: 15px; line-height: 1.55; }
+.flicc-app .lcards { display: flex; flex-direction: column; gap: 8px; }
+.flicc-app .lcard { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 8px;
+  color: #0f172a; text-decoration: none; transition: border-color .15s, background .15s; }
+.flicc-app .lcard:hover, .flicc-app .lcard:focus { border-color: #2b5c9e; background: #f1f6fd; text-decoration: none; color: #0f172a; }
+.flicc-app .lcard-icon { flex: 0 0 36px; height: 36px; border-radius: 50%; background: #e8f0fb; color: #1e3a5f;
+  display: flex; align-items: center; justify-content: center; font-size: 16px; }
+.flicc-app .lcard-title { font-weight: 700; font-size: 14.5px; }
+.flicc-app .lcard-text { font-size: 13px; color: #475569; }
+.flicc-app .wf { text-align: center; }
+.flicc-app .wf img { width: 100%; max-width: 1120px; height: auto; }
+.flicc-app .guide h3 { font-size: 19px; margin-top: 18px; }
+.flicc-app .guide table { border-collapse: collapse; margin: 8px 0; }
+.flicc-app .guide th, .flicc-app .guide td { border: 1px solid #d8dee2; padding: 5px 9px; font-size: 13.5px; vertical-align: top; }
+.flicc-app .guide th { background: #f3f6f8; }
+.flicc-app .guide code { color: #22404f; background: #f3f6f8; }
