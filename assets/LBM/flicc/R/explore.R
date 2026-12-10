@@ -123,8 +123,9 @@ explore_server <- function(input, output, session, rv, r) {
       showNotification("Enter a sample size above 0 for every gear.", type = "warning"); return()
     }
     rv$ess_applied <- v
+    note_applied(rv)
   })
-  observeEvent(input$ess_reset, rv$ess_applied <- NULL)
+  observeEvent(input$ess_reset, { rv$ess_applied <- NULL; note_applied(rv) })
   output$ess_status <- renderText({
     e <- rv$ess_applied
     if (is.null(e)) "The model uses the raw counts."
@@ -195,9 +196,9 @@ explore_server <- function(input, output, session, rv, r) {
     }
     ok <- tryCatch({ lfd_trim(r$lfd(), Lmin = lmin, Lmax = lmax, verbose = FALSE); TRUE },
                    error = function(e) { showNotification(conditionMessage(e), type = "error"); FALSE })
-    if (ok) rv$trim <- list(Lmin = lmin, Lmax = lmax)
+    if (ok) { rv$trim <- list(Lmin = lmin, Lmax = lmax); note_applied(rv) }
   })
-  observeEvent(input$trim_reset, rv$trim <- NULL)
+  observeEvent(input$trim_reset, { rv$trim <- NULL; note_applied(rv) })
   output$trim_status <- renderText({
     tr <- rv$trim
     if (is.null(tr)) return("The model uses all lengths.")

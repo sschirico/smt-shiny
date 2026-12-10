@@ -54,7 +54,7 @@ FLicc makes specific assumptions about the data, the stock and the fisheries tar
 8. Optionally change one setting at a time and run again, then use **4 Compare models** to see how far the answer moves. Up to six runs are kept. **5 Selectivity** and **6 Test assumptions** refit the model under other assumptions; the Combine runs and Combine gears tabs show the spread across runs or the effect of merging gears.
 9. Read **7 Management** and **8 Indicators** alongside other evidence, never alone.
 10. Download tables (**Download CSV**) and plots (**Download PNG**) with the buttons beside each result. To keep everything for one model, open **Download results**, choose the run, and download the zip file.
-11. **Start over** removes the loaded data and resets the settings to their defaults.
+11. **Start over** asks for confirmation, then empties the data, the life-history values, the catch shares and every saved run, and resets all settings to their defaults.
 
 Error messages may show in place of figures where an error has occurred.
 

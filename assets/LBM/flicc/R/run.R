@@ -68,8 +68,11 @@ run_server <- function(input, output, session, rv, r) {
       else if (rv$cur < length(rv$runs)) "Viewing an earlier run"
       else "Model up to date"
     stale <- identical(txt, "Model out of date")
-    tags$span(style = paste0("padding:4px 12px; border-radius:12px; font-size:13px; font-weight:600; border:1px solid ",
-      if (stale) "#f5a623; background:#fff4e0; color:#7a4b00;" else "#9cc3dc; background:#eef6fb; color:#1f5f87;"), txt)
+    chip <- function(label, warn) tags$span(
+      style = paste0("padding:4px 12px; border-radius:12px; font-size:13px; font-weight:600; border:1px solid ",
+        if (warn) "#f5a623; background:#fff4e0; color:#7a4b00;" else "#9cc3dc; background:#eef6fb; color:#1f5f87;"), label)
+    tagList(chip(txt, stale),
+            if (stale && isTRUE(rv$applied)) tagList(" ", chip("Change applied. Re-run model.", TRUE)))
   })
 
   # Setup page: pick a saved run to load its settings into Setup
@@ -169,6 +172,7 @@ run_server <- function(input, output, session, rv, r) {
     rv$miss <- NULL
     rv$runs <- runs
     rv$cur <- idx
+    rv$applied <- FALSE
     rv$loaded_run <- name
     updateTextInput(session, "run_name", value = "")
     updateRadioButtons(session, "save_mode", selected = "new")

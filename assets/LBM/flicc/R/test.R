@@ -172,7 +172,10 @@ test_server <- function(input, output, session, rv, r) {
     if (n == 0) "No new fits needed. The selected model was fitted by the main run."
     else paste0(n, if (n == 1) " new fit to run." else " new fits to run.")
   })
-  observeEvent(input$t_mm_apply, updateRadioButtons(session, "mm", selected = input$t_mm_apply_to))
+  observeEvent(input$t_mm_apply, {
+    updateRadioButtons(session, "mm", selected = input$t_mm_apply_to)
+    note_applied(rv)
+  })
 
   # ---- CVL and tail options ----
   observeEvent(input$t_cvl_run, {
@@ -202,7 +205,7 @@ test_server <- function(input, output, session, rv, r) {
     if (is.null(t)) { showNotification("Run the tests first.", type = "warning"); return() }
     key <- input$t_cvl_apply_to
     ex <- rv$extra
-    if (key == "clear") { rv$extra <- NULL; return() }
+    if (key == "clear") { rv$extra <- NULL; note_applied(rv); return() }
     nm <- names(t$fits)
     hit <- switch(key, plus = grep("^Plus group", nm), rob = grep("^Robust", nm), tail = grep("^Tail cut", nm))
     if (!length(hit)) { showNotification("That option was not part of the last test.", type = "warning"); return() }
@@ -210,6 +213,7 @@ test_server <- function(input, output, session, rv, r) {
     ex <- modifyList(if (is.null(ex)) list() else ex,
                      switch(key, plus = list(Lplus = s$Lplus), rob = list(rob_eps = s$rob_eps), tail = list(tail_cut = s$tail_cut)))
     rv$extra <- ex
+    note_applied(rv)
   })
 
   # ---- F over time ----
@@ -224,7 +228,7 @@ test_server <- function(input, output, session, rv, r) {
   })
   observeEvent(input$t_f_apply, {
     v <- input$t_f_apply_to
-    if (!is.null(v) && !is.na(v) && v > 0) updateNumericInput(session, "sigmaF", value = v)
+    if (!is.null(v) && !is.na(v) && v > 0) { updateNumericInput(session, "sigmaF", value = v); note_applied(rv) }
   })
 
   # ---- Priors ----
@@ -254,6 +258,7 @@ test_server <- function(input, output, session, rv, r) {
     if (is.null(t)) { showNotification("Run the test first.", type = "warning"); return() }
     ex <- if (is.null(rv$extra)) list() else rv$extra
     rv$extra <- modifyList(ex, t$sd)
+    note_applied(rv)
   })
 
   # ---- Model type ----
@@ -274,6 +279,7 @@ test_server <- function(input, output, session, rv, r) {
     parts <- strsplit(input$t_mod_apply_to, "|", fixed = TRUE)[[1]]
     updateSelectInput(session, "pop", selected = parts[1])
     updateSelectInput(session, "obs", selected = parts[2])
+    note_applied(rv)
   })
 
   # ---- Combine gears ----

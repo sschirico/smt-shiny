@@ -153,8 +153,29 @@ data_server <- function(input, output, session, rv, r) {
                     selected = if (!is.null(sel) && sel %in% pool) sel else "", width = "300px"))
   })
 
-  # Start over goes back to how the app opens: no data loaded
+  # The two upload boxes are redrawn after Start over, which empties the file names they show
+  output$file_ui <- renderUI({
+    rv$reset_n
+    fileInput(fns("file"), "Upload length-frequency data (.csv) *", accept = ".csv")
+  })
+  output$lh_file_ui <- renderUI({
+    rv$reset_n
+    fileInput(fns("lh_file"), "Upload life-history file (.csv)", accept = ".csv")
+  })
+
+  # Start over asks first, then takes the app back to how it opens: no data, blank life
+  # history, default settings, no saved runs, and Setup > Data on screen
   observeEvent(input$start_over, {
+    showModal(modalDialog(
+      title = "Start over?",
+      "This empties the data, the life-history values, the catch shares, all settings and every saved run. Anything not yet downloaded is lost.",
+      footer = tagList(modalButton("Cancel"),
+                       actionButton(fns("start_over_ok"), "Yes, start over", class = "btn-primary")),
+      easyClose = TRUE))
+  })
+
+  observeEvent(input$start_over_ok, {
+    removeModal()
     rv$long <- NULL
     rv$source <- "none"
     rv$file_name <- ""
@@ -165,8 +186,29 @@ data_server <- function(input, output, session, rv, r) {
     rv$lh_name <- NULL
     rv$sp_lh <- NULL
     rv$lh_loaded <- NULL
+    rv$applied <- FALSE
+    rv$reset_n <- (rv$reset_n %||% 0) + 1
     updateCheckboxInput(session, "use_example", value = FALSE)
     reset_settings(clear_lh = TRUE)
+    # inputs on later steps go back to their starting values
+    updateNumericInput(session, "mtarget", value = 40)
+    updateNumericInput(session, "steep", value = 0.7)
+    updateNumericInput(session, "lbi_thresh", value = 0.75)
+    updateCheckboxGroupInput(session, "sc_shapes", selected = c("logistic", "dsnormal", "normal"))
+    updateCheckboxInput(session, "sc_dome", value = TRUE)
+    updateTextInput(session, "sc_rsd", value = "1000, 0.85, 0.7, 0.55, 0.4")
+    updateTextInput(session, "t_cvl_vals", value = "0.07, 0.10, 0.13")
+    updateTextInput(session, "t_f_vals", value = "0.05, 0.1, 0.6, 1")
+    updateCheckboxInput(session, "t_f_re", value = FALSE)
+    for (id in c("t_plus_on", "t_rob_on", "t_tail_on")) updateCheckboxInput(session, id, value = TRUE)
+    updateNumericInput(session, "t_plus", value = NA)
+    updateNumericInput(session, "t_tail", value = NA)
+    updateNumericInput(session, "t_rob", value = 0.001)
+    updateNumericInput(session, "t_linf_sd", value = 0.05)
+    updateNumericInput(session, "t_mk_sd", value = 0.1)
+    updateTabsetPanel(session, "setup_tabs", selected = "Data")
+    updateTabsetPanel(session, "step", selected = "setup")
+    showNotification("Everything has been cleared.", type = "message", duration = 5)
   })
 
   # Templates and example files (also copied by fliccapp_templates())

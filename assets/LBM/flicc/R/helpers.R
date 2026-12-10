@@ -507,3 +507,16 @@ status_df <- function(fit, target) {
                      ifelse(d[["SPR / target"]] <= 1.2, "Sustainably fished", "Underfished"))
   d
 }
+
+# Said whenever a button changes Setup: a short pop-up now, and a chip beside the status pill
+# until the model is run again
+note_applied <- function(rv) {
+  rv$applied <- TRUE
+  showNotification("Change applied. Re-run model.", type = "message", duration = 6)
+}
+
+# Gear name for titles; "__all__" is the value of the All gears choice
+gear_label <- function(g) if (is.null(g) || identical(g, "__all__")) "All gears" else g
+
+# Add a subtitle when the plot is a ggplot; other plots are returned unchanged
+add_subtitle <- function(p, txt) if (inherits(p, "ggplot")) p + ggplot2::labs(subtitle = txt) else p

@@ -26,7 +26,7 @@ selectivity_ui <- function() {
       uiOutput(fns("sc_out"))),
     tabPanel("Explore selectivity values",
       box(width = 12, title = "What do these values mean?",
-        p("Draws a selectivity curve for the values you enter, over the lengths of one gear's catch and with reference lengths (maturity, Linf). It does not change the model."),
+        p("Draws a selectivity curve for the values you enter, over the lengths of the gear chosen and with reference lengths (maturity, Linf). It does not change the model."),
         fluidRow(
           column(4, uiOutput(fns("sv_gear_ui"))),
           column(4, selectInput(fns("sv_shape"), "Shape", choices = setNames(names(shape_labels), shape_labels)))),
@@ -105,19 +105,21 @@ selectivity_server <- function(input, output, session, rv, r) {
   output$sc_out <- renderUI({
     t <- rv$tests$sel
     shiny::req(t)
+    g <- gear_label(t$gear)
     tagList(
       uiOutput(fns("sc_plain")),
-      box(width = 12, title = "Fitted selectivity, one colour per shape (main model included)",
+      box(width = 12, title = paste0("Fitted selectivity for ", g, ", one colour per shape (main model included)"),
           plot_dl("sc_plot", 340)),
-      box(width = 12, title = "Comparison of shapes", tableOutput(fns("sc_table")), dl_btn("dl_sc"),
+      box(width = 12, title = paste0("Comparison of shapes for ", g), tableOutput(fns("sc_table")), dl_btn("dl_sc"),
           p(class = "note", "All shapes use the same data, so AIC can be compared here.")),
       if (!is.null(t$ds)) tagList(
-        box(width = 12, title = "Dome-strength check", tableOutput(fns("sc_ds_table")), dl_btn("dl_sc_ds")),
-        box(width = 6, title = "AIC and SPR across dome levels", plot_dl("sc_ds_sel", 280)),
-        box(width = 6, title = "SPR trajectories with 95% intervals", plot_dl("sc_ds_spr", 280))),
-      box(width = 12, title = "Apply to the main model",
+        box(width = 12, title = paste0("Dome-strength check for ", g), tableOutput(fns("sc_ds_table")), dl_btn("dl_sc_ds")),
+        box(width = 6, title = paste0("AIC and SPR across dome levels: ", g), plot_dl("sc_ds_sel", 280)),
+        box(width = 6, title = paste0("SPR trajectories with 95% intervals: ", g), plot_dl("sc_ds_spr", 280))),
+      box(width = 12, title = paste0("Apply to the main model: ", g),
+        p("Gear: ", tags$strong(if (identical(t$gear, "__all__")) "All gears (same shape for each)" else g)),
         selectInput(fns("sc_apply_shape"), "Use this shape", choices = setNames(names(shape_labels), shape_labels), width = "300px"),
-        actionButton(fns("sc_apply"), "Apply selected function to Setup"),
+        actionButton(fns("sc_apply"), paste0("Apply selected function to Setup (", g, ")")),
         textOutput(fns("sc_apply_msg")))
     )
   })
@@ -132,7 +134,8 @@ selectivity_server <- function(input, output, session, rv, r) {
   rplot("sc_plot", {
     t <- rv$tests$sel; shiny::req(t)
     fits <- c(list(`Main model` = t$main), t$fits)
-    plot_compare_sel(fits, gear = if (identical(t$gear, "__all__")) NULL else t$gear)
+    add_subtitle(plot_compare_sel(fits, gear = if (identical(t$gear, "__all__")) NULL else t$gear),
+                 paste("Gear:", gear_label(t$gear)))
   })
 
   output$sc_table <- renderTable({
@@ -153,15 +156,17 @@ selectivity_server <- function(input, output, session, rv, r) {
   }
   output$sc_ds_table <- renderTable(sc_ds_df(), digits = 3)
   csv_dl(output, "dl_sc_ds", sc_ds_df, function() paste0(run_tag(rv), "_dome_strength_check"))
-  rplot("sc_ds_sel", { t <- rv$tests$sel; shiny::req(t$ds); plot_dome_sens(t$ds) })
-  rplot("sc_ds_spr", { t <- rv$tests$sel; shiny::req(t$ds); plot_dome_sens(t$ds, "spr", ci = TRUE) })
+  rplot("sc_ds_sel", { t <- rv$tests$sel; shiny::req(t$ds); add_subtitle(plot_dome_sens(t$ds), paste("Gear:", gear_label(t$gear))) })
+  rplot("sc_ds_spr", { t <- rv$tests$sel; shiny::req(t$ds); add_subtitle(plot_dome_sens(t$ds, "spr", ci = TRUE), paste("Gear:", gear_label(t$gear))) })
 
   observeEvent(input$sc_apply, {
     t <- rv$tests$sel; shiny::req(t)
     gears <- r$gears()
     tg <- if (identical(t$gear, "__all__")) seq_along(gears) else match(t$gear, gears)
     for (i in tg) updateSelectInput(session, paste0("sel_", i), selected = input$sc_apply_shape)
-    output$sc_apply_msg <- renderText("Applied to Setup. Run the model to update every tab.")
+    g <- gear_label(t$gear)
+    output$sc_apply_msg <- renderText(paste0("Change applied (", g, "). Re-run model."))
+    note_applied(rv)
   })
 
   # ---- Explore selectivity values ----
@@ -185,6 +190,7 @@ selectivity_server <- function(input, output, session, rv, r) {
     names(pars) <- nm
     ref <- c(L50 = r$lh()[["L50"]], Linf = linf)
     lfd <- if (!is.null(rv$long) && !is.null(input$sv_gear)) r$lfd()[[input$sv_gear]] else NULL
-    plot_selfun(shape, pars, lfd = lfd, ref = ref[!is.na(ref)])
+    add_subtitle(plot_selfun(shape, pars, lfd = lfd, ref = ref[!is.na(ref)]),
+                 paste("Gear:", input$sv_gear %||% "none"))
   })
 }

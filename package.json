@@ -44,6 +44,9 @@
     {"repo": "DTUAqua/spict/spict", "from": "github", "dependencies": true},
     {"package": "rjags", "version": "4-17", "repos": "https://cran.r-project.org"},
     {"repo": "jabbamodel/JABBA", "ref": "c62db86c99dc5b5a0e115fd53fdd40f7c882b7c9", "from": "github", "dependencies": true},
-    {"package": "shinybusy", "version": "0.3.3", "repos": "https://cran.r-project.org"}
+    {"package": "shinybusy", "version": "0.3.3", "repos": "https://cran.r-project.org"},
+    {"repo": "flr/FLCore", "from": "github", "dependencies": true},
+    {"repo": "flr/ggplotFL", "from": "github", "dependencies": true},
+    {"repo": "Henning-Winker/FLicc", "from": "github", "dependencies": true}
   ]
 }
